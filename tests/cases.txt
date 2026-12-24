@@ -1,0 +1,4 @@
+sh tests/make.sh; python3 petivi.py tests/repo
+printf 'build/\n' > tests/repo/.gitignore; printf '*.tmp\n' > tests/repo/sub/.gitignore; python3 petivi.py tests/repo
+rm -rf tests/repo
+python3 petivi.py tests

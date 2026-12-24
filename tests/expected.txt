@@ -1,0 +1,12 @@
+$ sh tests/make.sh; python3 petivi.py tests/repo
+.gitignore:5: *.pyc
+.gitignore:6: node_modules/
+sub/.gitignore:2: /old
+exit 1
+$ printf 'build/\n' > tests/repo/.gitignore; printf '*.tmp\n' > tests/repo/sub/.gitignore; python3 petivi.py tests/repo
+exit 0
+$ rm -rf tests/repo
+exit 0
+$ python3 petivi.py tests
+tests: not the top folder of a git repository
+exit 2
